@@ -73,7 +73,11 @@ class PageNotes:
 
     def supprimer_ec(self, nom):
         """Clique sur le bouton « Supprimer » de la ligne de l'EC `nom`."""
-        raise NotImplementedError("À compléter")
+        for ligne in self.driver.find_elements(*self.LIGNES):
+            if ligne.find_element(By.CLASS_NAME, "nom").text == nom:
+                ligne.find_element(By.CLASS_NAME, "supprimer").click()
+                return
+        raise AssertionError(f"EC introuvable : {nom}")
 
     def se_deconnecter(self):
         """Clique sur « Se déconnecter »."""
