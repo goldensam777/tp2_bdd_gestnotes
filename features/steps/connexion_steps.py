@@ -1,5 +1,5 @@
 """Étapes (step definitions) de la fonctionnalité « Connexion »."""
-from behave import given, when, then
+from behave import given, then, when
 
 from pages.page_connexion import PageConnexion
 from pages.page_notes import PageNotes
@@ -26,3 +26,27 @@ def etape_page_notes_affichee(context):
 @then('je vois "{texte}"')
 def etape_je_vois(context, texte):
     assert texte in context.driver.page_source, f"Texte introuvable : {texte}"
+
+
+@then("le bouton de connexion est désactivé")
+def etape_bouton_connexion_desactive(context):
+    assert not context.page_connexion.bouton_connexion_actif(), \
+        "Le bouton de connexion devrait être désactivé"
+
+
+@then("le bouton de connexion est actif")
+def etape_bouton_connexion_actif(context):
+    assert context.page_connexion.bouton_connexion_actif(), \
+        "Le bouton de connexion devrait être actif"
+
+
+@when("je me déconnecte")
+def etape_se_deconnecter(context):
+    context.page_notes = PageNotes(context.driver)
+    context.page_notes.se_deconnecter()
+
+
+@then("la page de connexion est affichée")
+def etape_page_connexion_affichee(context):
+    assert context.page_connexion.est_affichee(), \
+        "La page de connexion n'est pas affichée"

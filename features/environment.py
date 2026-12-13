@@ -1,4 +1,5 @@
-"""Configuration de Behave : démarrage et arrêt du navigateur.
+"""
+Configuration de Behave : démarrage et arrêt du navigateur.
 
 En cas d'échec, une capture d'écran est enregistrée dans le dossier captures/.
 

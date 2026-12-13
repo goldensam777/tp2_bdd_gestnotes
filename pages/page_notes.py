@@ -77,4 +77,4 @@ class PageNotes:
 
     def se_deconnecter(self):
         """Clique sur « Se déconnecter »."""
-        raise NotImplementedError("À compléter")
+        self.driver.find_element(*self.BOUTON_DECONNEXION).click()
